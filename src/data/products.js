@@ -202,6 +202,20 @@
 //     category: "QUẦN NỮ",
 //     subcategory: "Váy",
 //   },
+//   {
+//     id: 15,
+//     name: "Quần tây xịn",
+//     price: 250000,
+//     image:
+//       "https://cdn.hstatic.net/products/1000253775/160_somi_360-1_e5fbdaa2f39f42009002d54b619bdcf9_1024x1024.jpg",
+//     size: 30,
+//     color: "Đen",
+//     description: "Quần tây nữ lịch sự",
+//     brand: "H&M",
+//     stock: 8,
+//     category: "QUẦN NỮ",
+//     subcategory: "Quần tây",
+//   },
 // ];
 
 export const products = [
@@ -211,7 +225,7 @@ export const products = [
     name: "Áo thun nam đen",
     price: 150000,
     image:
-      "https://cdn.hstatic.net/products/1000253775/160_somi_360-1_e5fbdaa2f39f42009002d54b619bdcf9_1024x1024.jpg",
+      "https://cdn.hstatic.net/products/1000253775/160_set_bo_084-8_1a9a3c6d0765408180f9dbd65f7bc06e_1024x1024.jpg",
     size: 30,
     color: "Đen",
     description: "Áo thun cotton co giãn thoải mái",
@@ -239,7 +253,7 @@ export const products = [
     name: "Áo khoác nam xanh",
     price: 350000,
     image:
-      "https://cdn.hstatic.net/products/1000253775/160_somi_360-1_e5fbdaa2f39f42009002d54b619bdcf9_1024x1024.jpg",
+      "https://th.bing.com/th/id/OIP.d1xMIytU4hBjm33WD1h2oQHaHa?w=210&h=210&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
     size: 34,
     color: "Xanh",
     description: "Áo khoác nhẹ, chống gió",
@@ -253,7 +267,7 @@ export const products = [
     name: "Áo polo nam xám",
     price: 180000,
     image:
-      "https://cdn.hstatic.net/products/1000253775/160_somi_360-1_e5fbdaa2f39f42009002d54b619bdcf9_1024x1024.jpg",
+      "https://th.bing.com/th/id/OIP.Gq4aO9d3pUFpnYpfdzgpOAHaHa?w=194&h=194&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
     size: 32,
     color: "Xám",
     description: "Áo polo thoáng mát, năng động",
@@ -269,7 +283,7 @@ export const products = [
     name: "Quần jean nam xanh đậm",
     price: 300000,
     image:
-      "https://cdn.hstatic.net/products/1000253775/160_somi_360-1_e5fbdaa2f39f42009002d54b619bdcf9_1024x1024.jpg",
+      "https://th.bing.com/th/id/OIP.Ztrok6nZxNSIdUe35AiZuwHaHa?w=184&h=184&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
     size: 32,
     color: "Xanh đậm",
     description: "Quần jean co giãn thoải mái",
@@ -283,7 +297,7 @@ export const products = [
     name: "Quần tây nam xám",
     price: 250000,
     image:
-      "https://cdn.hstatic.net/products/1000253775/160_somi_360-1_e5fbdaa2f39f42009002d54b619bdcf9_1024x1024.jpg",
+      "https://th.bing.com/th/id/OIP.-fMbWWab_9BQOm1LMr0YFgHaHa?w=178&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
     size: 32,
     color: "Xám",
     description: "Quần tây lịch sự cho văn phòng",
@@ -297,7 +311,7 @@ export const products = [
     name: "Quần short nam kaki",
     price: 180000,
     image:
-      "https://cdn.hstatic.net/products/1000253775/160_somi_360-1_e5fbdaa2f39f42009002d54b619bdcf9_1024x1024.jpg",
+      "https://th.bing.com/th/id/OIP._2cUz4pbuc6illn7qH0h4AHaHa?w=183&h=202&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
     size: 30,
     color: "Be",
     description: "Quần short thoải mái, mùa hè",
@@ -313,7 +327,7 @@ export const products = [
     name: "Áo thun nữ hồng",
     price: 150000,
     image:
-      "https://cdn.hstatic.net/products/1000253775/160_somi_360-1_e5fbdaa2f39f42009002d54b619bdcf9_1024x1024.jpg",
+      "https://th.bing.com/th/id/OIP.vMf7mM0aMQbje4syGBbrtwHaLI?w=133&h=200&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
     size: 28,
     color: "Hồng",
     description: "Áo thun nữ mềm mại, trẻ trung",
@@ -327,7 +341,7 @@ export const products = [
     name: "Áo sơ mi nữ trắng",
     price: 220000,
     image:
-      "https://cdn.hstatic.net/products/1000253775/160_somi_360-1_e5fbdaa2f39f42009002d54b619bdcf9_1024x1024.jpg",
+      "https://th.bing.com/th/id/OIP.aLHih1TUmMlFcjpOU2tD4AHaIM?w=182&h=202&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
     size: 30,
     color: "Trắng",
     description: "Áo sơ mi nữ thanh lịch",
@@ -341,7 +355,7 @@ export const products = [
     name: "Đầm nữ đỏ",
     price: 350000,
     image:
-      "https://cdn.hstatic.net/products/1000253775/160_somi_360-1_e5fbdaa2f39f42009002d54b619bdcf9_1024x1024.jpg",
+      "https://th.bing.com/th/id/OIP.i-tAl0I1_FR4u2m51jINzAHaJ3?w=208&h=277&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
     size: 32,
     color: "Đỏ",
     description: "Đầm nữ sang trọng",
@@ -355,7 +369,7 @@ export const products = [
     name: "Áo khoác nữ xanh",
     price: 420000,
     image:
-      "https://cdn.hstatic.net/products/1000253775/160_somi_360-1_e5fbdaa2f39f42009002d54b619bdcf9_1024x1024.jpg",
+      "https://th.bing.com/th/id/OIP.j7hFXxmuFGi9axfglcHQlAHaHa?w=186&h=186&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
     size: 34,
     color: "Xanh",
     description: "Áo khoác nữ chống gió",
@@ -371,7 +385,7 @@ export const products = [
     name: "Quần jean nữ xanh nhạt",
     price: 300000,
     image:
-      "https://cdn.hstatic.net/products/1000253775/160_somi_360-1_e5fbdaa2f39f42009002d54b619bdcf9_1024x1024.jpg",
+      "https://th.bing.com/th/id/OIP.-kGulOpATVROIlB5mr7HXQHaHa?w=177&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
     size: 30,
     color: "Xanh nhạt",
     description: "Quần jean nữ thoải mái",
@@ -385,7 +399,7 @@ export const products = [
     name: "Quần tây nữ đen",
     price: 250000,
     image:
-      "https://cdn.hstatic.net/products/1000253775/160_somi_360-1_e5fbdaa2f39f42009002d54b619bdcf9_1024x1024.jpg",
+      "https://th.bing.com/th/id/OIP.a5wT3X4R-hAFGJINlrRIlQHaHa?w=187&h=187&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
     size: 30,
     color: "Đen",
     description: "Quần tây nữ lịch sự",
@@ -399,7 +413,7 @@ export const products = [
     name: "Váy nữ caro",
     price: 350000,
     image:
-      "https://cdn.hstatic.net/products/1000253775/160_somi_360-1_e5fbdaa2f39f42009002d54b619bdcf9_1024x1024.jpg",
+      "https://th.bing.com/th/id/OIP.cPUsnFSZcgY0MEZJt3YI1wHaHa?w=207&h=207&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
     size: 28,
     color: "Caro",
     description: "Váy nữ trẻ trung",
@@ -410,13 +424,13 @@ export const products = [
   },
   {
     id: 15,
-    name: "Quần tây xịn",
+    name: "Quần tây nữ xịn",
     price: 250000,
     image:
-      "https://cdn.hstatic.net/products/1000253775/160_somi_360-1_e5fbdaa2f39f42009002d54b619bdcf9_1024x1024.jpg",
+      "https://th.bing.com/th/id/OIP.a9VUHbZkT0prfp5jYyUNHAHaJ4?w=154&h=205&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
     size: 30,
     color: "Đen",
-    description: "Quần tây nữ lịch sự",
+    description: "Quần tây nữ cao cấp",
     brand: "H&M",
     stock: 8,
     category: "QUẦN NỮ",
