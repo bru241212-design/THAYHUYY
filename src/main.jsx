@@ -1,19 +1,19 @@
+//
+
+///////////////////////////////////////
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App.jsx";
-import { CartProvider } from "./context/CartContext";
-import { ToastProvider } from "./context/ToastContext";
-import { AuthProvider } from "./context/AuthContext";
+
+// 👇 import CartProvider từ context
+import { CartProvider } from "./context/CartContext.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <ToastProvider>
-      <AuthProvider>
-        <CartProvider>
-          <App />
-        </CartProvider>
-      </AuthProvider>
-    </ToastProvider>
+    {/* Bọc App bằng CartProvider để toàn bộ app dùng được giỏ hàng */}
+    <CartProvider>
+      <App />
+    </CartProvider>
   </StrictMode>
 );

@@ -1,11 +1,11 @@
 // import { useState } from "react";
 // import { useParams, useLocation, useNavigate } from "react-router-dom";
 // import ProductCard from "./ProductCard";
-// import ProductDetailModal from "../pages/ProductDetailModal";
+// import ProductDetailModal from "../pages/ProductDetail";
 // import { products as allProducts } from "../data/products";
 
 // export default function ProductList() {
-//   const { gender, slug } = useParams();
+//   const { category, subcategory } = useParams();
 //   const location = useLocation();
 //   const navigate = useNavigate();
 
@@ -18,43 +18,53 @@
 //   const handleSearch = (e) => {
 //     e.preventDefault();
 //     const q = searchInput.trim();
-//     navigate(q ? `/?q=${q}` : "/");
+//     navigate(q ? `/search?q=${q}` : "/");
 //   };
 
 //   let filteredProducts = allProducts;
 
-//   // Lọc theo gender
-//   if (gender) {
-//     if (gender.toLowerCase() === "nam") {
+//   if (category) {
+//     if (category.toLowerCase() === "nam") {
 //       filteredProducts = filteredProducts.filter((p) =>
 //         p.category.includes("NAM")
 //       );
 //     }
-//     if (gender.toLowerCase() === "nu") {
+//     if (category.toLowerCase() === "nu") {
 //       filteredProducts = filteredProducts.filter((p) =>
 //         p.category.includes("NỮ")
 //       );
 //     }
 //   }
 
-//   // Lọc theo subcategory (slug)
-//   if (slug) {
+//   if (subcategory) {
 //     filteredProducts = filteredProducts.filter(
 //       (p) =>
-//         p.subcategory.toLowerCase().replace(/\s+/g, "-") === slug.toLowerCase()
+//         p.subcategory.toLowerCase().replace(/\s+/g, "-") ===
+//         subcategory.toLowerCase()
 //     );
 //   }
 
-//   // Lọc theo search query
 //   if (searchQuery) {
 //     filteredProducts = filteredProducts.filter((p) =>
 //       p.name.toLowerCase().includes(searchQuery.toLowerCase())
 //     );
 //   }
 
+//   // Hàm shuffle
+//   const getRandomProducts = (arr, count) => {
+//     const copy = [...arr];
+//     for (let i = copy.length - 1; i > 0; i--) {
+//       const j = Math.floor(Math.random() * (i + 1));
+//       [copy[i], copy[j]] = [copy[j], copy[i]];
+//     }
+//     return copy.slice(0, count);
+//   };
+
+//   // Chỉ shuffle **1 lần khi mount**, không gọi trong render
+//   const [randomProducts] = useState(() => getRandomProducts(allProducts, 4));
+
 //   return (
 //     <>
-//       {/* Search trong trang */}
 //       <div className="p-5 flex justify-end">
 //         <form onSubmit={handleSearch} className="flex space-x-2">
 //           <input
@@ -77,30 +87,33 @@
 //         <div className="p-5">
 //           <h1 className="text-xl font-bold mb-4">KO CÓ SẢN PHẨM BẠN CẦN TÌM</h1>
 //           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-//             {allProducts
-//               .sort(() => 0.5 - Math.random())
-//               .slice(0, 4)
-//               .map((p) => (
-//                 <ProductCard
-//                   key={p.id}
-//                   product={p}
-//                   onClick={setSelectedProduct}
-//                 />
-//               ))}
+//             {randomProducts.map((p) => (
+//               <ProductCard
+//                 key={p.id}
+//                 product={p}
+//                 onClick={() => setSelectedProduct(p)}
+//               />
+//             ))}
 //           </div>
 //         </div>
 //       ) : (
 //         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 p-5">
 //           {filteredProducts.map((p) => (
-//             <ProductCard key={p.id} product={p} onClick={setSelectedProduct} />
+//             <ProductCard
+//               key={p.id}
+//               product={p}
+//               onClick={() => setSelectedProduct(p)}
+//             />
 //           ))}
 //         </div>
 //       )}
 
-//       <ProductDetailModal
-//         product={selectedProduct}
-//         onClose={() => setSelectedProduct(null)}
-//       />
+//       {selectedProduct && (
+//         <ProductDetailModal
+//           product={selectedProduct}
+//           onClose={() => setSelectedProduct(null)}
+//         />
+//       )}
 //     </>
 //   );
 // }
@@ -108,7 +121,6 @@
 import { useState } from "react";
 import { useParams, useLocation, useNavigate } from "react-router-dom";
 import ProductCard from "./ProductCard";
-import ProductDetailModal from "../pages/ProductDetailModal";
 import { products as allProducts } from "../data/products";
 
 export default function ProductList() {
@@ -119,18 +131,18 @@ export default function ProductList() {
   const query = new URLSearchParams(location.search);
   const searchQuery = query.get("q") || "";
 
-  const [selectedProduct, setSelectedProduct] = useState(null);
   const [searchInput, setSearchInput] = useState(searchQuery);
 
   const handleSearch = (e) => {
     e.preventDefault();
     const q = searchInput.trim();
-    navigate(q ? `/search?q=${q}` : "/");
+    // Điều hướng về trang chủ kèm query để Home.jsx hiển thị kết quả
+    navigate(q ? `/?q=${q}` : "/");
   };
 
   let filteredProducts = allProducts;
 
-  // Filter by gender
+  // Lọc theo category (nam/nu)
   if (category) {
     if (category.toLowerCase() === "nam") {
       filteredProducts = filteredProducts.filter((p) =>
@@ -144,7 +156,7 @@ export default function ProductList() {
     }
   }
 
-  // Filter by subcategory
+  // Lọc theo subcategory (chuẩn hóa dấu cách thành dấu "-")
   if (subcategory) {
     filteredProducts = filteredProducts.filter(
       (p) =>
@@ -153,16 +165,28 @@ export default function ProductList() {
     );
   }
 
-  // Filter by search
+  // Lọc theo từ khóa tìm kiếm
   if (searchQuery) {
     filteredProducts = filteredProducts.filter((p) =>
       p.name.toLowerCase().includes(searchQuery.toLowerCase())
     );
   }
 
+  // Hàm shuffle
+  const getRandomProducts = (arr, count) => {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy.slice(0, count);
+  };
+
+  // Chỉ shuffle 1 lần khi mount
+  const [randomProducts] = useState(() => getRandomProducts(allProducts, 4));
+
   return (
     <>
-      {/* Page Search */}
       <div className="p-5 flex justify-end">
         <form onSubmit={handleSearch} className="flex space-x-2">
           <input
@@ -185,30 +209,18 @@ export default function ProductList() {
         <div className="p-5">
           <h1 className="text-xl font-bold mb-4">KO CÓ SẢN PHẨM BẠN CẦN TÌM</h1>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {allProducts
-              .sort(() => 0.5 - Math.random())
-              .slice(0, 4)
-              .map((p) => (
-                <ProductCard
-                  key={p.id}
-                  product={p}
-                  onClick={setSelectedProduct}
-                />
-              ))}
+            {randomProducts.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
           </div>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 p-5">
           {filteredProducts.map((p) => (
-            <ProductCard key={p.id} product={p} onClick={setSelectedProduct} />
+            <ProductCard key={p.id} product={p} />
           ))}
         </div>
       )}
-
-      <ProductDetailModal
-        product={selectedProduct}
-        onClose={() => setSelectedProduct(null)}
-      />
     </>
   );
 }
